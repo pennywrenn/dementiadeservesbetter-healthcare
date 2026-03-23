@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dementia Deserves Better — Clinical Channel · dementiadeservesbetter.healthcare</title>
+  <!-- Deployment note: publish at dementiadeservesbetter.healthcare -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night:      #080f1e;
+      --ink:        #1a1a2e;
+      --slate:      #2a3a4a;
+      --teal-deep:  #123a35;
+      --teal:       #1e6b5e;
+      --teal-mid:   #2a8a7a;
+      --teal-light: #3aaa9a;
+      --gold:       #c8964a;
+      --gold-light: #ddb870;
+      --cream:      #f0ede6;
+      --warm-white: #faf8f4;
+      --clinical:   #1e3a5f;   /* authoritative navy-blue for clinical sections */
+      --steel:      #4a6a8a;
+      --steel-light:#7a9ab8;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--warm-white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(30,58,95,0.95);
+      backdrop-filter: blur(8px);
+      padding: 14px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(200,150,74,0.1);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .nav-brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-badge {
+      background: rgba(200,150,74,0.15);
+      border: 1px solid rgba(200,150,74,0.3);
+      color: var(--gold-light) !important;
+      padding: 6px 14px;
+      font-size: 10px !important;
+      letter-spacing: 0.14em !important;
+    }
+
+    @media (max-width:680px) {
+      nav { padding: 14px 24px; }
+      .nav-links a:not(.nav-badge) { display: none; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--clinical);
+      display: flex;
+      align-items: flex-end;
+      padding: 160px 72px 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(42,138,122,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 0% 100%, rgba(200,150,74,0.05) 0%, transparent 50%),
+        linear-gradient(160deg, rgba(30,58,95,0) 0%, rgba(8,15,30,0.5) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .hero-badge {
+      background: rgba(200,150,74,0.15);
+      border: 1px solid rgba(200,150,74,0.3);
+      padding: 5px 12px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .hero-domain {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.4);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 6.5vw, 82px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 36px;
+    }
+    .hero h1 strong {
+      font-weight: 600;
+      color: white;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(240,237,230,0.62);
+      max-width: 620px;
+      margin-bottom: 52px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-teal {
+      display: inline-block;
+      background: var(--teal-mid);
+      color: white;
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-teal:hover { opacity: 0.85; }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid rgba(200,150,74,0.35);
+      color: var(--gold-light);
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(200,150,74,0.08); }
+
+    /* ─── FRAMING BAND ─── */
+    .frame-band {
+      background: var(--teal);
+      padding: 36px 72px;
+    }
+
+    .frame-band-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+    }
+
+    @media (max-width:700px) {
+      .frame-band-inner { grid-template-columns: 1fr; gap: 28px; }
+      .frame-band, .mirror-section, .gap-section, .guide-section, .rights-section, .standards-section, .partner-bar { padding-left: 28px; padding-right: 28px; }
+    }
+
+    .frame-item {
+      border-left: 2px solid rgba(200,150,74,0.4);
+      padding-left: 20px;
+    }
+
+    .frame-item-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.5);
+      margin-bottom: 8px;
+    }
+
+    .frame-item p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+
+    /* ─── MIRROR SECTION ─── */
+    .mirror-section {
+      background: var(--warm-white);
+      padding: 110px 72px;
+    }
+
+    .mirror-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .mirror-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4.5vw, 50px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .mirror-inner .section-sub {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-mid);
+      margin-bottom: 60px;
+    }
+
+    .mirror-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    @media (max-width:640px) {
+      .mirror-grid { grid-template-columns: 1fr; }
+    }
+
+    .mirror-panel {
+      padding: 44px 40px;
+    }
+
+    .mirror-panel.dark {
+      background: var(--clinical);
+      color: var(--cream);
+    }
+
+    .mirror-panel.light {
+      background: white;
+    }
+
+    .mirror-panel h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .mirror-panel.dark h3 { color: var(--gold-light); }
+    .mirror-panel.light h3 { color: var(--ink); }
+
+    .mirror-panel ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .mirror-panel ul li {
+      padding: 11px 0;
+      border-bottom: 1px solid;
+      font-size: 14.5px;
+      line-height: 1.55;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .mirror-panel.dark ul li {
+      border-color: rgba(240,237,230,0.1);
+      color: rgba(240,237,230,0.7);
+    }
+    .mirror-panel.light ul li {
+      border-color: rgba(26,26,46,0.08);
+      color: #505060;
+    }
+    .mirror-panel ul li:last-child { border-bottom: none; }
+
+    .li-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+    /* ─── DIAGNOSIS GAP ─── */
+    .gap-section {
+      background: var(--ink);
+      padding: 110px 72px;
+    }
+
+    .gap-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .gap-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4.5vw, 50px);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .gap-inner .section-sub {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      margin-bottom: 64px;
+    }
+
+    .gap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    @media (max-width:760px) {
+      .gap-grid { grid-template-columns: 1fr; }
+    }
+
+    .gap-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,150,74,0.1);
+      padding: 40px 32px;
+    }
+
+    .gap-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .gap-card p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(240,237,230,0.55);
+    }
+
+    .gap-card .gap-stat {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 300;
+      color: var(--teal-light);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    /* ─── GUIDE MODEL ─── */
+    .guide-section {
+      background: var(--cream);
+      padding: 110px 72px;
+    }
+
+    .guide-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    @media (max-width:700px) {
+      .guide-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    .guide-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .guide-text .section-sub {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 32px;
+    }
+
+    .guide-text p {
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .guide-text p strong { color: var(--ink); font-weight: 600; }
+
+    .guide-timeline {
+      margin-top: 40px;
+      border-left: 2px solid var(--teal-mid);
+      padding-left: 28px;
+    }
+
+    .timeline-item {
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal-mid);
+      position: absolute;
+      left: -34px;
+      top: 5px;
+    }
+
+    .timeline-item .t-date {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-mid);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item .t-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .timeline-item .t-body {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #666;
+    }
+
+    .guide-sidebar {
+      background: var(--clinical);
+      padding: 40px 36px;
+    }
+
+    .guide-sidebar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+
+    .guide-sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .guide-sidebar ul li {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(240,237,230,0.08);
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(240,237,230,0.65);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .guide-sidebar ul li:last-child { border-bottom: none; }
+
+    .guide-sidebar .g-check {
+      color: var(--teal-light);
+      flex-shrink: 0;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    /* ─── PATIENT RIGHTS ─── */
+    .rights-section {
+      background: var(--warm-white);
+      padding: 110px 72px;
+    }
+
+    .rights-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .rights-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .rights-inner .section-sub {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 64px;
+    }
+
+    .rights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    @media (max-width:640px) {
+      .rights-grid { grid-template-columns: 1fr; }
+    }
+
+    .rights-card {
+      padding: 40px 36px;
+      background: white;
+      border-top: 2px solid var(--teal-mid);
+    }
+
+    .rights-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .rights-card .rights-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal-mid);
+      margin-bottom: 8px;
+    }
+
+    .rights-card p {
+      font-size: 14px;
+      line-height: 1.78;
+      color: #606070;
+      margin-bottom: 16px;
+    }
+
+    .rights-card .gap-note {
+      background: rgba(30,58,95,0.06);
+      padding: 12px 16px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--clinical);
+      font-style: italic;
+      border-left: 2px solid var(--clinical);
+    }
+
+    /* ─── WHAT BETTER LOOKS LIKE ─── */
+    .standards-section {
+      background: var(--teal-deep);
+      color: var(--cream);
+      padding: 110px 72px;
+    }
+
+    .standards-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .standards-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4.5vw, 50px);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .standards-inner .section-sub {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      margin-bottom: 64px;
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    @media (max-width:760px) {
+      .standards-grid { grid-template-columns: 1fr; }
+    }
+
+    .standard {
+      padding: 40px 32px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,150,74,0.12);
+    }
+
+    .standard .std-num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(240,237,230,0.35);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .standard h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .standard p {
+      font-size: 14px;
+      line-height: 1.78;
+      color: rgba(240,237,230,0.55);
+    }
+
+    /* ─── FOUNDING VOICE ─── */
+    .founding-voice {
+      background: var(--warm-white);
+      padding: 110px 72px;
+    }
+
+    .founding-voice-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 4fr 5fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    @media (max-width:700px) {
+      .founding-voice-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    .founding-voice-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .founding-voice-text p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .founding-voice-text a {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--teal-mid);
+      font-size: 13px;
+      border-bottom: 1px solid var(--teal-mid);
+      padding-bottom: 2px;
+      text-decoration: none;
+    }
+
+    .founding-voice-quote {
+      background: var(--clinical);
+      padding: 48px 44px;
+    }
+
+    .founding-voice-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+
+    .founding-voice-quote .q-attr {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── PARTNER BAR ─── */
+    .partner-bar {
+      background: var(--teal-mid);
+      padding: 80px 72px;
+      text-align: center;
+    }
+
+    .partner-bar h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 46px);
+      font-weight: 300;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .partner-bar p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.75);
+      max-width: 540px;
+      margin: 0 auto 44px;
+      line-height: 1.75;
+    }
+
+    .partner-bar-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--teal);
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    .btn-ghost-white {
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost-white:hover { background: rgba(255,255,255,0.1); }
+
+    /* ─── ECOSYSTEM ─── */
+    .ecosystem {
+      background: var(--night);
+      padding: 60px 72px;
+      text-align: center;
+    }
+
+    .ecosystem p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-style: italic;
+      color: rgba(240,237,230,0.4);
+      margin-bottom: 24px;
+    }
+
+    .eco-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+    }
+
+    .eco-links a {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,150,74,0.22);
+      padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+    .eco-links a:hover { border-color: var(--gold-light); }
+    .eco-sep { color: rgba(240,237,230,0.18); font-size:16px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--night);
+      border-top: 1px solid rgba(200,150,74,0.08);
+      padding: 40px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--gold);
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(240,237,230,0.28);
+    }
+
+    .footer-copy {
+      font-size: 10.5px;
+      color: rgba(240,237,230,0.16);
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="https://dementiadeservesbetter.com" class="nav-brand">Dementia Deserves <span>Better</span></a>
+  <div class="nav-links">
+    <a href="#diagnosis-gap">The Diagnosis Gap</a>
+    <a href="#guide-model">CMS GUIDE</a>
+    <a href="#patient-rights">Patient Rights</a>
+    <a href="#standards">What Better Looks Like</a>
+    <a href="#partner" class="nav-badge">For Providers</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-badge">Clinical Channel</span>
+      <span class="hero-domain">dementiadeservesbetter.healthcare</span>
+    </div>
+    <h1>
+      What families are experiencing<br>
+      <em>inside your system</em> —<br>
+      and what the evidence says about it.
+    </h1>
+    <p class="hero-sub">This is not an accusation. It is a mirror. Here is what the gap between cognitive decline documented and dementia diagnosed looks like from the hallway — and what the Lancet Commission, the CMS GUIDE Model, and the Patient's Bill of Rights say should happen instead.</p>
+    <div class="hero-actions">
+      <a href="#diagnosis-gap" class="btn-teal">Understand the diagnosis gap</a>
+      <a href="#standards" class="btn-ghost">What better looks like</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FRAMING BAND ═══ -->
+<div class="frame-band">
+  <div class="frame-band-inner">
+    <div class="frame-item">
+      <div class="frame-item-label">The evidence base</div>
+      <p>Lancet Commission 2024 · 40% of dementia cases preventable. Diagnosis gap documented across long-term care facilities globally.</p>
+    </div>
+    <div class="frame-item">
+      <div class="frame-item-label">The federal requirement</div>
+      <p>CMS GUIDE Model, launched July 2024 · 8-year initiative · Dementia care navigation now a federal priority. Most facilities not yet aligned.</p>
+    </div>
+    <div class="frame-item">
+      <div class="frame-item-label">The founding observation</div>
+      <p>"Dementia" appeared once in my father's entire care record — on his death certificate. That is not one family's story. It is a design pattern.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MIRROR SECTION ═══ -->
+<section class="mirror-section">
+  <div class="mirror-inner">
+    <h2>What the hallway looks like from inside a care system — and from outside it.</h2>
+    <div class="section-sub">Two perspectives on the same situation</div>
+    <div class="mirror-grid">
+      <div class="mirror-panel dark">
+        <h3>What the system records</h3>
+        <ul>
+          <li><span class="li-icon">📋</span>Behavioral observations noted by nursing staff in informal chart entries</li>
+          <li><span class="li-icon">📋</span>Memory care sold as a service tier, selected on admission paperwork</li>
+          <li><span class="li-icon">📋</span>Power of attorney arrangements made, financial protocols set up with third-party institutions — without formal court process, without family notification</li>
+          <li><span class="li-icon">📋</span>Fall incident documented. Room reassigned.</li>
+          <li><span class="li-icon">📋</span>Cognitive decline: present throughout record as observation, never as clinical diagnosis</li>
+          <li><span class="li-icon">📋</span>Cause of death: dementia — first and only clinical notation</li>
+        </ul>
+      </div>
+      <div class="mirror-panel light">
+        <h3>What the family experiences</h3>
+        <ul>
+          <li><span class="li-icon">👁</span>Father seems different on the phone. Asking the same questions. Slower.</li>
+          <li><span class="li-icon">👁</span>Told he is "being cared for." Not told the clinical basis for any decision being made.</li>
+          <li><span class="li-icon">👁</span>Asked to sign paperwork in the same visit as a crisis transfer. Did not understand what the arbitration clause meant.</li>
+          <li><span class="li-icon">👁</span>Called after the fall. Not called before the room reassignment.</li>
+          <li><span class="li-icon">👁</span>Noticed his chart did not match what she observed. Could not get a physician on the phone to ask about it.</li>
+          <li><span class="li-icon">👁</span>Found out about the dementia on the death certificate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DIAGNOSIS GAP ═══ -->
+<section class="gap-section" id="diagnosis-gap">
+  <div class="gap-inner">
+    <h2>The diagnosis gap — what it is, where it comes from, and why it matters.</h2>
+    <div class="section-sub">Section 1 of 4 · Clinical evidence &amp; system design</div>
+    <div class="gap-grid">
+
+      <div class="gap-card">
+        <div class="gap-stat">~50%</div>
+        <h3>Undiagnosed Dementia</h3>
+        <p>Approximately half of all dementia cases in the United States go clinically undiagnosed during the patient's lifetime. Cognitive decline is observed, noted informally, and managed — but never attached to a formal diagnosis that would trigger rights protections, care protocols, or legal safeguards.</p>
+      </div>
+
+      <div class="gap-card">
+        <div class="gap-stat">≠</div>
+        <h3>Memory Care Sold ≠ Memory Care Prescribed</h3>
+        <p>Memory care as a facility service tier is a marketing category. Memory care as a medical intervention requires a physician's clinical diagnosis and a care plan built from that diagnosis. Families cannot reliably distinguish between the two from the outside. Most do not know to ask.</p>
+      </div>
+
+      <div class="gap-card">
+        <div class="gap-stat">1</div>
+        <h3>One Record. One Word.</h3>
+        <p>In the founding case documented here: dementia appeared in one document in the patient's entire care record. His death certificate. Every other record — nursing notes, behavioral observations, incident reports — documented the same cognitive decline without that clinical designation and its legal protections.</p>
+      </div>
+
+      <div class="gap-card">
+        <div class="gap-stat">↓</div>
+        <h3>What a Clinical Diagnosis Triggers</h3>
+        <p>A physician's clinical dementia diagnosis triggers: formal care planning requirements, rights review, proxy transparency obligations, and the protections of the Patient's Bill of Rights as they apply to a known cognitive condition. Without the diagnosis, none of these triggers activate automatically.</p>
+      </div>
+
+      <div class="gap-card">
+        <div class="gap-stat">⚖️</div>
+        <h3>Agency Removed Without Formal Process</h3>
+        <p>A patient's autonomy can be systematically circumvented — proxy arrangements made, financial protocols set with third-party institutions, access to records denied — without a formal court declaration of incompetency, without a guardianship, without any documented clinical basis. The founding case: a man whose legal rights were never formally removed asked for a copy of his own medical records. He was denied. The system did not require a court order to sideline him. It simply proceeded as if he had already lost standing.</p>
+      </div>
+
+      <div class="gap-card">
+        <div class="gap-stat">→</div>
+        <h3>What This Asks of Providers</h3>
+        <p>Not an indictment. A question: in your facility, what is the documented pathway from cognitive decline observed by staff to clinical diagnosis by a physician to formal care plan update to rights notification for the patient and family? If that pathway is not written down, it is not consistently followed.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CMS GUIDE MODEL ═══ -->
+<section class="guide-section" id="guide-model">
+  <div class="guide-inner">
+    <div class="guide-text">
+      <div class="section-sub">Section 2 of 4 · Federal policy landscape</div>
+      <h2>The CMS GUIDE Model — what it requires, and where most facilities are not yet aligned.</h2>
+      <p>In July 2024, the Centers for Medicare &amp; Medicaid Services launched the <strong>GUIDE Model</strong> — Guiding an Improved Dementia Experience — the first major federal initiative specifically designed to close the gap between what dementia patients experience and what coordinated, navigated care looks like.</p>
+      <p>The GUIDE Model is an 8-year initiative. It introduces a <strong>Dementia Care Navigator</strong> role, 24/7 caregiver support line access, and care coordination requirements that did not previously exist as federal standards. It is designed precisely to address the environment in which the founding case documented on this site was possible.</p>
+      <p>Most long-term care facilities have not yet built the infrastructure the GUIDE Model envisions. Most families have never heard of it. Most providers know it exists but have not yet translated it into updated protocols at the floor level.</p>
+      <p>This is an opportunity for providers who want to lead — and a benchmark against which all memory care facilities will increasingly be measured.</p>
+
+      <div class="guide-timeline">
+        <div class="timeline-item">
+          <div class="t-date">July 2024</div>
+          <div class="t-title">CMS GUIDE Model Launches</div>
+          <div class="t-body">8-year voluntary model. Participating organizations receive enhanced payments for dementia care navigation services and caregiver support.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-date">2024 Lancet Commission</div>
+          <div class="t-title">40% of Dementia Cases Preventable</div>
+          <div class="t-body">Lancet Commission updates risk factor evidence. Highlights diagnosis gap and systemic failures in care documentation globally.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-date">Ongoing</div>
+          <div class="t-title">Patient's Bill of Rights Applies</div>
+          <div class="t-body">Federal Nursing Home Reform Act (OBRA '87) protections remain in force. CMS clarifies applications to cognitive decline situations.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-sidebar">
+      <h3>What GUIDE Requires — and What to Ask Your Facility</h3>
+      <ul>
+        <li>
+          <span class="g-check">→</span>
+          Does your facility have a designated Dementia Care Navigator or equivalent role?
+        </li>
+        <li>
+          <span class="g-check">→</span>
+          Is there a documented pathway from cognitive decline observed → physician assessment → clinical diagnosis → care plan update?
+        </li>
+        <li>
+          <span class="g-check">→</span>
+          Do caregivers and supplemental family members have documented access to a 24/7 support or information line?
+        </li>
+        <li>
+          <span class="g-check">→</span>
+          Is there a written protocol for how and when family members are notified of changes in cognitive status?
+        </li>
+        <li>
+          <span class="g-check">→</span>
+          Are all staff who interact with memory care patients trained in the specific communication and rights requirements for dementia patients?
+        </li>
+        <li>
+          <span class="g-check">→</span>
+          Is the Patient's Bill of Rights discussed at admission — not just signed?
+        </li>
+        <li>
+          <span class="g-check">→</span>
+          Is your facility enrolled in or aligned with the CMS GUIDE Model's care standards?
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PATIENT RIGHTS ═══ -->
+<section class="rights-section" id="patient-rights">
+  <div class="rights-inner">
+    <div class="section-sub">Section 3 of 4 · Legal framework</div>
+    <h2>What patients and families have the right to know — and where those rights are most often unfulfilled in dementia care.</h2>
+    <div class="rights-grid">
+
+      <div class="rights-card">
+        <div class="rights-label">Right to Information</div>
+        <h3>The right to know one's own care status.</h3>
+        <p>Federal law requires that patients in long-term care facilities be informed of their medical condition and care plan. In cognitive decline situations, this right does not disappear — it becomes more complex to honor, and more important to document.</p>
+        <div class="gap-note">Common gap: families are told the patient "isn't aware enough to understand." This is not a legally sufficient basis for withholding care information from the family or documented proxy.</div>
+      </div>
+
+      <div class="rights-card">
+        <div class="rights-label">Proxy Transparency</div>
+        <h3>The right to know who is making decisions — and why.</h3>
+        <p>When proxy authority is invoked, the patient and family have the right to understand on what basis it was assigned, what decisions it covers, and what recourse exists if they disagree. The proxy process is not invisible.</p>
+        <div class="gap-note">Common gap: families learn about proxy designation when they try to access information and are told they lack standing — not when the designation was made.</div>
+      </div>
+
+      <div class="rights-card">
+        <div class="rights-label">Clinical Transparency</div>
+        <h3>The right to a care plan based on a documented diagnosis.</h3>
+        <p>A care plan is not a service menu. It is a clinical document that should reference the physician's diagnosis and specify what interventions are based on what evidence. Families have the right to request and review it.</p>
+        <div class="gap-note">Common gap: memory care is offered and billed as a service before a physician's clinical diagnosis appears anywhere in the record.</div>
+      </div>
+
+      <div class="rights-card">
+        <div class="rights-label">Grievance Rights</div>
+        <h3>The right to file a complaint without retaliation.</h3>
+        <p>Patients and families have the right to raise concerns, file grievances, and contact regulatory bodies. Facilities are required to have a documented grievance process and are prohibited from retaliating against patients for using it.</p>
+        <div class="gap-note">Common gap: families fear that raising concerns will affect the quality of care the patient receives. That fear is not unfounded — and it is exactly what the grievance protection was designed to address.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHAT BETTER LOOKS LIKE ═══ -->
+<section class="standards-section" id="standards">
+  <div class="standards-inner">
+    <div class="section-sub">Section 4 of 4 · Standards for care providers</div>
+    <h2>What Dementia Deserves Better–aligned care looks like.</h2>
+    <div class="standards-grid">
+
+      <div class="standard">
+        <div class="std-num">Standard 01</div>
+        <h3>Documented Diagnostic Pathway</h3>
+        <p>A written protocol from cognitive decline first observed to physician assessment to clinical diagnosis to care plan update. Not a best practice — a documented procedure that every staff member can describe and follow.</p>
+      </div>
+
+      <div class="standard">
+        <div class="std-num">Standard 02</div>
+        <h3>Care Plan Transparency</h3>
+        <p>Every patient's care plan references the physician's clinical diagnosis. Memory care services are documented as medically indicated, not only as a service tier selected on admission. Families can access and understand the plan.</p>
+      </div>
+
+      <div class="standard">
+        <div class="std-num">Standard 03</div>
+        <h3>Proxy Process Documentation</h3>
+
+        <p>Any power of attorney, financial proxy arrangement, or care-related protocol that limits a patient's agency is documented with its basis, the process used, and the family notification record. These arrangements are not made informally, with third-party institutions, around the patient — they are documented, disclosed, and traceable.</p>
+      </div>
+
+      <div class="standard">
+        <div class="std-num">Standard 04</div>
+        <h3>Family Communication Protocol</h3>
+        <p>A written protocol for how and when supplemental family members — not only the primary proxy — receive updates about changes in cognitive status, incidents, and care plan modifications.</p>
+      </div>
+
+      <div class="standard">
+        <div class="std-num">Standard 05</div>
+        <h3>Rights as Active Practice</h3>
+        <p>The Patient's Bill of Rights is discussed at admission — not only presented for signature. Staff can explain, in plain language, what rights the patient and family hold and how to invoke them.</p>
+      </div>
+
+      <div class="standard">
+        <div class="std-num">Standard 06</div>
+        <h3>GUIDE Model Alignment</h3>
+        <p>Dementia care navigator role in place, or roadmap to implementation underway. 24/7 support access documented for caregivers. Staff trained on CMS GUIDE Model requirements as ongoing clinical standard.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOUNDING VOICE ═══ -->
+<section class="founding-voice">
+  <div class="founding-voice-inner">
+    <div class="founding-voice-text">
+      <h2>This platform was built from the hallway — not the chart room.</h2>
+      <p>Penny Wrenn is not a clinician. She is a journalist, a daughter, and a supplemental caregiver — the person who was calling, visiting, reading paperwork, and noticing what the official record did not contain.</p>
+      <p>The founding observation is not a clinical judgment. It is a documentation finding: dementia, the condition managed and billed and cared for across the full arc of her father's final years, appeared in one place in his formal record. His death certificate.</p>
+      <p>This channel is not a critique of individuals. It is a question for systems: is what you record the same as what you provide? If not — what would it take to close that gap?</p>
+      <a href="https://pennys.dad">Read the full founding essay · pennys.dad →</a>
+    </div>
+    <div class="founding-voice-quote">
+      <blockquote>"Cognitive decline was being documented informally and managed consistently — but never attached to the clinical diagnosis that would have triggered the rights protections, the formal care protocol, and the legal safeguards my father was entitled to. That is not what bad care looks like from the outside. That is what the system looks like from the inside, functioning as designed."</blockquote>
+      <div class="q-attr">Penny Wrenn · Dementia Deserves Better · The Curtis Wrenn Foundation</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTNER / FOR PROVIDERS ═══ -->
+<section class="partner-bar" id="partner">
+  <h2>For providers who want to do better — and be recognized for it.</h2>
+  <p>The Dementia Deserves Better standards framework is available for facilities seeking to audit current practices against the evidence base, implement GUIDE Model-aligned care navigation, and demonstrate accountability to the families they serve.</p>
+  <div class="partner-bar-btns">
+    <a href="mailto:penny@dementiadeservesbetter.com" class="btn-white">Partner with us</a>
+    <a href="https://dementia.partners" class="btn-ghost-white">View the partnership framework</a>
+  </div>
+</section>
+
+<!-- ═══ ECOSYSTEM ═══ -->
+<section class="ecosystem">
+  <p>Part of the Dementia Deserves Better ecosystem</p>
+  <div class="eco-links">
+    <a href="https://dementiadeservesbetter.com">dementiadeservesbetter.com</a>
+    <span class="eco-sep">·</span>
+    <a href="https://pennys.dad">pennys.dad</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementia.chat">dementia.chat</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementiadeservesbetter.org">dementiadeservesbetter.org</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementiacare.network">dementiacare.network</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementia.partners">dementia.partners</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementia.exchange">dementia.exchange</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-brand">dementiadeservesbetter.healthcare</div>
+  <div class="footer-tagline">speaking to the system from the outside</div>
+  <div class="footer-copy">© 2026 The Curtis Wrenn Foundation · Penny Wrenn · mind, movement, mission</div>
+</footer>
+
+</body>
+</html>
